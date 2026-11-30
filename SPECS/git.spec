@@ -92,7 +92,7 @@
 #global rcrev   .rc0
 
 Name:           git
-Version:        2.52.0
+Version:        2.52.1
 Release:        1%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
@@ -1090,6 +1090,10 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Thu Nov 19 2026 Lukáš Zaoral <lzaoral@redhat.com> - 2.52.1-1
+- update to 2.52.1
+- Resolves: RHEL-302329, RHEL-302301, RHEL-302144, RHEL-302295
+
 * Fri Jan 09 2026 Ondřej Pohořelský <opohorel@redhat.com> - 2.52.0-1
 - update to 2.52.0
 - Resolves: RHEL-118147
