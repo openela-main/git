@@ -78,7 +78,7 @@
 %global _package_note_file  %{_builddir}/%{name}-%{real_version}/.package_note-%{name}-%{version}-%{release}.%{_arch}.ld
 
 Name:           git
-Version:        2.52.0
+Version:        2.52.1
 Release:        1%{?dist}
 Summary:        Fast Version Control System
 License:        BSD-3-Clause AND GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND MIT
@@ -1046,6 +1046,10 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Tue Nov 24 2026 Lukáš Zaoral <lzaoral@redhat.com> - 2.52.1-1
+- update to 2.52.1
+- Resolves: RHEL-302318, RHEL-302296, RHEL-302134, RHEL-313528
+
 * Fri Jan 09 2026 Ondřej Pohořelský <opohorel@redhat.com> - 2.52.0-1
 - update to 2.52.0
 - Resolves: RHEL-118145, RHEL-111334
