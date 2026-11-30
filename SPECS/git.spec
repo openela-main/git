@@ -93,7 +93,7 @@
 
 Name:           git
 Version:        2.43.7
-Release:        1%{?rcrev}%{?dist}
+Release:        2%{?rcrev}%{?dist}
 Summary:        Fast Version Control System
 License:        GPLv2
 URL:            https://git-scm.com/
@@ -154,6 +154,29 @@ Patch7:         git-2.43.5-sanitize-sideband-channel-messages.patch
 #
 # https://github.com/git/git/commit/428c9241c6918f52ac22fb8e83ce7c736a2f5e00
 Patch8:         git-2.43.7-t-avoid-git-config-syntax-from-newer-releases.patch
+
+# CVE-2026-105437: xdiff: use size_t and check for overflow when computing
+# merge buffer size
+#
+# https://github.com/git/git/commit/0dc3b5c0224b985e48be513330f8d79e87db9a12
+# https://github.com/git/git/commit/288266c11d91a01239e8e17f4bd90f1276e30030
+# https://github.com/git/git/commit/b1313872cefef5704a0acff14b7c0869a9d5dc7c
+Patch9:         git-2.43.7-CVE-2026-105437.patch
+
+# CVE-2026-114466: fast-import: add safeguards around rewrite-submodules
+# features and the export-pack-edges option
+#
+# https://github.com/git/git/commit/2b50a97225c9fa937c4160f7da5132e880fa500f
+# https://github.com/git/git/commit/19bcf62ed0597b7487c3f4ed2de3c9d97b921de8
+Patch10:        git-2.43.7-CVE-2026-114466.patch
+
+# CVE-2026-111760: read-cache: reject cache entries with over-long names
+#
+# https://github.com/git/git/commit/29411cf59fd417d8fce1be40ab2911e3e0885f26
+# https://github.com/git/git/commit/fd48e6f35621ebd4657acb4a74d8638466a4dbbc
+# https://github.com/git/git/commit/df246839249110b852848db70501296d99bf1d7d
+# https://github.com/git/git/commit/89048b48fb3acc7b24e38c42139b3a03fa54e09f
+Patch11:        git-2.43.7-CVE-2026-111760.patch
 
 %if %{with docs}
 # pod2man is needed to build Git.3pm
@@ -1116,6 +1139,12 @@ rmdir --ignore-fail-on-non-empty "$testdir"
 %{?with_docs:%{_pkgdocdir}/git-svn.html}
 
 %changelog
+* Fri Nov 20 2026 RHEL Packaging Agent <redhat-ymir-agent@redhat.com> - 2.43.7-2
+- CVE-2026-105437: heap corruption via integer overflow in merge size calculations
+- CVE-2026-114466: fast-import arbitrary file system access via unsafe features
+- CVE-2026-111760: arbitrary code execution via over-long cache entry names
+- Resolves: RHEL-302304, RHEL-302316, RHEL-302138
+
 * Fri Jul 11 2025 Ondřej Pohořelský <opohorel@redhat.com> - 2.43.7-1
 - update to 2.43.7
 - Resolves: RHEL-102440, RHEL-102454, RHEL-102674, RHEL-102680
